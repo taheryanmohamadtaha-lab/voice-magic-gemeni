@@ -1,0 +1,2 @@
+-keep class com.voicemagic.ai.audio.** { *; }
+-keep class com.voicemagic.ai.core.network.** { *; }
