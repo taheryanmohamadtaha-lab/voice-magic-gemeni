@@ -270,8 +270,9 @@ private fun VoiceMagicApp(viewModel: MainViewModel) {
                                 onRestorePurchases = { viewModel.billingManager.restorePurchases() },
                                 onUpgradeDemoOrBilling = {
                                     val product = viewModel.billingManager.state.value.products.firstOrNull()
-                                    if (product != null) {
-                                        viewModel.billingManager.launchPurchase(this@MainActivity, product)
+                                    val activity = context as? android.app.Activity
+                                    if (product != null && activity != null) {
+                                        viewModel.billingManager.launchPurchase(activity, product)
                                     }
                                 },
                                 onDeleteAllData = { viewModel.deleteAllUserData() }
