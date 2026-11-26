@@ -32,17 +32,6 @@ struct MeterSnapshot {
 
 class DspEngine {
 public:
-    explicit DspEngine(int sampleRate = 48000);
-
-    void setSampleRate(int sampleRate);
-    void updateConfig(const DspConfig& config);
-
-    // Real-time safe: zero heap allocations, zero locks, zero I/O.
-    void processBuffer(const float* input, float* output, int numFrames);
-
-    MeterSnapshot getMeters() const;
-
-private:
     struct Biquad {
         float b0 = 1.0f, b1 = 0.0f, b2 = 0.0f;
         float a1 = 0.0f, a2 = 0.0f;
@@ -55,6 +44,18 @@ private:
             return y;
         }
     };
+
+    explicit DspEngine(int sampleRate = 48000);
+
+    void setSampleRate(int sampleRate);
+    void updateConfig(const DspConfig& config);
+
+    // Real-time safe: zero heap allocations, zero locks, zero I/O.
+    void processBuffer(const float* input, float* output, int numFrames);
+
+    MeterSnapshot getMeters() const;
+
+private:
 
     void updateFilterCoefficients();
 
